@@ -307,14 +307,9 @@
 
     function renderWebinars(webinars) {
       if (!webinars.length) {
-        listEl.innerHTML = `
-          <div class="col-span-full rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500">
-            Подій поки немає. Додай перший вебінар через <code class="text-slate-800">/docs</code> або через API.
-          </div>
-        `;
-        selectEl.innerHTML = `<option value="">Немає доступних подій</option>`;
-        return;
-      }
+  container.innerHTML = "<p>Найближчі події поки не заплановано, слідкуй за новинами у соц. мережах.</p>";
+  return;
+}
 
       listEl.innerHTML = webinars.map((w) => `
         <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition hover:border-brand-500/50 hover:bg-white hover:shadow-md">
