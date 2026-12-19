@@ -303,5 +303,9 @@ def admin_page():
         loadWebinars();
       </script>
     </body>
-    </html>
-    """
+  </html>"""
+
+
+@app.get("/admin", response_class=HTMLResponse)
+def admin_page():
+    return ADMIN_HTML
