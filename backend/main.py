@@ -3,7 +3,7 @@ from datetime import datetime
 from fastapi import FastAPI, Depends, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel, EmailStr
+from pydantic import BaseModel, EmailStr, field_validator
 from sqlalchemy import Column, DateTime, ForeignKey, Integer, String, create_engine
 from sqlalchemy.orm import Session, declarative_base, sessionmaker
 
@@ -30,7 +30,7 @@ class Registration(Base):
     id = Column(Integer, primary_key=True, index=True)
     webinar_id = Column(Integer, ForeignKey("webinars.id"), nullable=False)
     full_name = Column(String, nullable=False)
-    email = Column(String, nullable=False)
+    email = Column(String, nullable=True)
     telegram = Column(String, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow)
 
@@ -79,8 +79,15 @@ class WebinarCreate(BaseModel):
 class RegistrationCreate(BaseModel):
     webinar_id: int
     full_name: str
-    email: EmailStr
+    email: EmailStr | None = None
     telegram: str | None = None
+
+    @field_validator("email", "telegram", mode="before")
+    @classmethod
+    def empty_str_to_none(cls, v):
+        if isinstance(v, str) and not v.strip():
+            return None
+        return v.strip() if isinstance(v, str) else v
 
 
 def get_db():
@@ -127,17 +134,24 @@ def register_for_webinar(payload: RegistrationCreate, db: Session = Depends(get_
     webinar = db.query(Webinar).filter(Webinar.id == payload.webinar_id).first()
     if not webinar:
         raise HTTPException(status_code=404, detail="Вебінар не знайдено")
-    duplicate = (
-        db.query(Registration)
-        .filter(
-            Registration.webinar_id == payload.webinar_id,
-            Registration.email == payload.email,
+
+    if payload.email:
+        duplicate = (
+            db.query(Registration)
+            .filter(
+                Registration.webinar_id == payload.webinar_id,
+                Registration.email == str(payload.email),
+            )
+            .first()
         )
-        .first()
-    )
-    if duplicate:
-        raise HTTPException(status_code=400, detail="Ви вже зареєстровані на цей ефір")
-    reg = Registration(**payload.model_dump())
+        if duplicate:
+            raise HTTPException(status_code=400, detail="Ви вже зареєстровані на цей ефір")
+
+    data = payload.model_dump()
+    if data.get("email") is not None:
+        data["email"] = str(data["email"])
+
+    reg = Registration(**data)
     db.add(reg)
     db.commit()
     db.refresh(reg)
@@ -153,9 +167,7 @@ def list_registrations(db: Session = Depends(get_db)):
     return db.query(Registration).all()
 
 
-@app.get("/admin", response_class=HTMLResponse)
-def admin_page():
-    return """
+ADMIN_HTML = """
     <!DOCTYPE html>
     <html lang="uk">
     <head>
@@ -303,7 +315,8 @@ def admin_page():
         loadWebinars();
       </script>
     </body>
-  </html>"""
+    </html>
+"""
 
 
 @app.get("/admin", response_class=HTMLResponse)
