@@ -86,4 +86,309 @@
             <li class="flex gap-3">
               <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent-400"></span>
               <div>
-                <strong class="text-white">Практика замість те
+                <strong class="text-white">Практика замість теорії:</strong> воркшопи та тренінги з реальними кейсами, а не сухі лекції.
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-500"></span>
+              <div>
+                <strong class="text-white">Живий нетворкінг 13–19:</strong> знайомства з мотивованими однолітками, менторами та спікерами.
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent-400"></span>
+              <div>
+                <strong class="text-white">Сміливий старт ідей:</strong> від першого запитання на вебінарі до власних проєктів та ініціатив.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Розділ: Про програму -->
+  <section id="about-program" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <div class="max-w-3xl">
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Про програму</span>
+      <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+        Навіщо існує You're The Future
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-slate-600">
+        Головна мета <strong class="text-slate-900">YTF</strong> — організовувати та проводити вебінари, тренінги та воркшопи для представників активної молоді, щоб розвивати ключові навички, розширювати кругозір і створювати безпечне середовище для обміну досвідом.
+      </p>
+    </div>
+
+    <div class="mt-10 grid gap-6 md:grid-cols-3">
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">01</div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Вебінари</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Онлайн-зустрічі з практиками, фахівцями та лідерами думок: розбираємо кар'єрні орієнтири, мислення, проєкти та сучасні інструменти.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">02</div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Тренінги</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Інтерактивні сесії для прокачки soft та hard skills: комунікація, робота в команді, самоорганізація, стресостійкість та публічні виступи.
+        </p>
+      </div>
+
+      <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">03</div>
+        <h3 class="mt-4 text-lg font-bold text-slate-900">Воркшопи та нетворкінг</h3>
+        <p class="mt-2 text-sm leading-relaxed text-slate-600">
+          Прикладні практикуми, де учасники 13–19 років створюють результат тут і зараз, знаходять команду та розширюють коло знайомств.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Розділ: Актуальні події (підтягуються з FastAPI) -->
+  <section id="events" class="border-y border-slate-200 bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Розклад</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          Найближчі події YTF
+        </h2>
+        <p class="mt-2 text-sm text-slate-600">
+          Обирай вебінар, тренінг чи воркшоп і бронюй місце за пару кліків.
+        </p>
+      </div>
+
+      <div id="webinars-list" class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <!-- Картки подій завантажуються через JS з GET /api/webinars -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Розділ: Реєстрація на подію -->
+  <section id="register-section" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
+    <div class="grid gap-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
+      <div class="lg:col-span-5">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Реєстрація</span>
+        <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
+          Зареєструватися на подію
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-slate-600">
+          Заповни коротку форму — після підтвердження ти отримаєш посилання на ефір або зустріч. Якщо тобі від 13 до 19 років і хочеш розвиватися — ти за адресою.
+        </p>
+        <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-600 border border-slate-200/70">
+          <strong class="text-slate-800">Підказка:</strong> натисни «Обрати подію» на будь-якій картці вище, щоб автоматично підставити її у форму.
+        </div>
+      </div>
+
+      <form id="registration-form" class="space-y-4 lg:col-span-7">
+        <div>
+          <label for="webinar-select" class="block text-sm font-semibold text-slate-800">Обери подію</label>
+          <select id="webinar-select" required class="mt-1.5 w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none">
+            <option value="">Завантаження подій...</option>
+          </select>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div>
+            <label for="full-name" class="block text-sm font-semibold text-slate-800">Ім'я та прізвище</label>
+            <input id="full-name" type="text" required placeholder="Наприклад, Олена Коваль" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold text-slate-800">Email</label>
+            <input id="email" type="email" required placeholder="name@example.com" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label for="telegram" class="block text-sm font-semibold text-slate-800">Telegram (необов'язково)</label>
+          <input id="telegram" type="text" placeholder="@username" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none" />
+        </div>
+
+        <button type="submit" class="w-full rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition sm:w-auto">
+          Підтвердити реєстрацію
+        </button>
+
+        <div id="form-feedback" class="hidden rounded-xl p-3.5 text-sm font-medium"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Розділ: Про команду -->
+  <section id="team" class="border-t border-slate-200 bg-white py-16 lg:py-20">
+    <div class="mx-auto max-w-6xl px-4 sm:px-6">
+      <div class="max-w-3xl">
+        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Про команду</span>
+        <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+          Люди, які створюють You're The Future
+        </h2>
+        <p class="mt-3 text-base text-slate-600">
+          Над програмою працюють організатори, ментори та спікери, які поєднують практику, системність і щиру залученість у розвиток молоді.
+        </p>
+      </div>
+
+      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-base font-bold text-white">
+            КР
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">Керівник програми / Координатор</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Стратегія та розвиток YTF</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Відповідає за бачення програми, партнерства, запуск нових форматів і підтримку молодіжної спільноти.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-base font-bold text-white">
+            ОП
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">Команда організації подій</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Вебінари, тренінги та воркшопи</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Готує програми зустрічей, координує спікерів, модерацію та комфортний нетворкінг для учасників 13–19 років.
+          </p>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6">
+          <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500 text-base font-bold text-slate-950">
+            СМ
+          </div>
+          <h3 class="mt-4 text-lg font-bold text-slate-900">Спікери та ментори</h3>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Практичні знання та кейси</p>
+          <p class="mt-3 text-sm leading-relaxed text-slate-600">
+            Діляться реальним досвідом, допомагають розібратися у складних темах і надихають на перші сміливі кроки.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Підвал -->
+  <footer class="border-t border-slate-200 bg-slate-950 py-10 text-sm text-slate-400">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
+      <div class="flex items-center gap-2 text-white font-semibold">
+        <span class="rounded bg-brand-600 px-2 py-0.5 text-xs font-extrabold">YTF</span>
+        <span>You're The Future</span>
+      </div>
+      <p class="text-center text-xs text-slate-400">
+        Вебінари • Тренінги • Воркшопи • Нетворкінг для молоді 13–19 років
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    const API_BASE = "https://ytf-api.onrender.com";
+
+    const listEl = document.getElementById("webinars-list");
+    const selectEl = document.getElementById("webinar-select");
+    const formEl = document.getElementById("registration-form");
+    const feedbackEl = document.getElementById("form-feedback");
+
+    function showEmptyEvents() {
+      listEl.innerHTML = `
+        <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-600">
+          Найближчі події поки не заплановано, слідкуй за новинами у соц. мережах.
+        </div>
+      `;
+      selectEl.innerHTML = `<option value="">Наразі немає запланованих подій</option>`;
+    }
+
+    function selectWebinar(id) {
+      selectEl.value = String(id);
+      document.getElementById("register-section").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderWebinars(webinars) {
+      if (!webinars.length) {
+        showEmptyEvents();
+        return;
+      }
+
+      listEl.innerHTML = webinars.map((w) => `
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition hover:border-brand-500/50 hover:bg-white hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+                ${escapeHtml(w.topic)}
+              </span>
+              <span class="text-xs font-medium text-slate-500">${escapeHtml(w.start_at)}</span>
+            </div>
+            <h3 class="mt-4 text-lg font-bold text-slate-900">${escapeHtml(w.title)}</h3>
+            <p class="mt-2 text-sm text-slate-600">Спікер / ведучий: <strong class="text-slate-800">${escapeHtml(w.speaker)}</strong></p>
+          </div>
+          <button
+            type="button"
+            onclick="selectWebinar(${w.id})"
+            class="mt-6 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 transition"
+          >
+            Обрати подію
+          </button>
+        </article>
+      `).join("");
+
+      selectEl.innerHTML = `
+        <option value="">Обери подію зі списку...</option>
+        ${webinars.map((w) => `
+          <option value="${w.id}">${escapeHtml(w.title)} (${escapeHtml(w.start_at)})</option>
+        `).join("")}
+      `;
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    async function loadWebinars() {
+      try {
+        const res = await fetch(`${API_BASE}/api/webinars`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        renderWebinars(data);
+      } catch (err) {
+        showEmptyEvents();
+      }
+    }
+
+    formEl.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      feedbackEl.classList.remove("hidden");
+
+      const payload = {
+        webinar_id: Number(selectEl.value),
+        full_name: document.getElementById("full-name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        telegram: document.getElementById("telegram").value.trim() || null,
+      };
+
+      try {
+        const res = await fetch(`${API_BASE}/api/register`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          feedbackEl.className = "rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm font-medium text-rose-800";
+          feedbackEl.textContent = data.detail || "Не вдалося завершити реєстрацію. Перевір введені дані.";
+          return;
+        }
+
+        feedbackEl.className = "rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-sm font-medium text-emerald-800";
+        feedbackEl.innerHTML = `${escapeHtml(data.message)}! Посилання на зустріч: <a href="${escapeHtml(data.meeting_url)}" target="_blank" class="underline font-semibold">${escapeHtml(data.meeting_url)}</a>`;
+        formEl.reset();
+      } catch (err) {
+        feedbackEl.className = "rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-sm font-medium text-rose-800";
+        feedbackEl.textContent = "Помилка з'єднання з сервером. Спробуй ще раз через хвилину.";
+      }
+    });
+
+    loadWebinars();
+  </script>
+</body>
+</html>
