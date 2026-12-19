@@ -191,4 +191,117 @@ def admin_page():
             </button>
             <button onclick="loadWebinars()"
                     class="bg-slate-800 hover:bg-slate-700 px-4 py-2.5 rounded-lg">
-              Оновити
+              Оновити список
+            </button>
+          </div>
+          <p id="status" class="text-sm"></p>
+        </div>
+
+        <div class="bg-slate-900 border border-slate-800 p-6 rounded-2xl space-y-3">
+          <h2 class="text-lg font-bold">Поточні події</h2>
+          <div id="list" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <script>
+        function escapeHtml(text) {
+          return String(text ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+        }
+
+        function getKey() {
+          return document.getElementById("adminKey").value.trim();
+        }
+
+        function setStatus(text, ok = true) {
+          const el = document.getElementById("status");
+          el.className = "text-sm " + (ok ? "text-emerald-400" : "text-rose-400");
+          el.textContent = text;
+        }
+
+        async function loadWebinars() {
+          const list = document.getElementById("list");
+          list.innerHTML = "<p class='text-slate-400 text-sm'>Завантаження...</p>";
+          try {
+            const res = await fetch("/api/webinars");
+            const items = await res.json();
+            if (!items.length) {
+              list.innerHTML = "<p class='text-slate-400 text-sm'>Подій поки немає.</p>";
+              return;
+            }
+            list.innerHTML = items.map(w => `
+              <div class="flex items-center justify-between gap-4 bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+                <div>
+                  <div class="font-semibold">${escapeHtml(w.title)}</div>
+                  <div class="text-xs text-slate-400">${escapeHtml(w.start_at)} · ${escapeHtml(w.topic)} · ${escapeHtml(w.speaker)} (ID: ${Number(w.id)})</div>
+                </div>
+                <button onclick="deleteWebinar(${Number(w.id)})"
+                        class="bg-rose-600 hover:bg-rose-500 px-3 py-1.5 rounded-lg text-sm font-medium shrink-0">
+                  Видалити
+                </button>
+              </div>
+            `).join("");
+          } catch (e) {
+            list.innerHTML = "<p class='text-rose-400 text-sm'>Не вдалося завантажити події.</p>";
+          }
+        }
+
+        async function addWebinar() {
+          const key = getKey();
+          if (!key) return setStatus("Спочатку введи ADMIN_KEY.", false);
+
+          const res = await fetch("/api/webinars", {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "X-Admin-Key": key
+            },
+            body: JSON.stringify({
+              title: document.getElementById("title").value.trim(),
+              speaker: document.getElementById("speaker").value.trim(),
+              topic: document.getElementById("topic").value.trim(),
+              start_at: document.getElementById("start_at").value.trim(),
+              meeting_url: document.getElementById("meeting_url").value.trim()
+            })
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            setStatus("Подію додано.");
+            document.getElementById("title").value = "";
+            document.getElementById("speaker").value = "";
+            document.getElementById("topic").value = "";
+            document.getElementById("start_at").value = "";
+            document.getElementById("meeting_url").value = "";
+            loadWebinars();
+          } else {
+            setStatus("Помилка: " + (data.detail || "перевір ключ і поля."), false);
+          }
+        }
+
+        async function deleteWebinar(id) {
+          const key = getKey();
+          if (!key) return setStatus("Спочатку введи ADMIN_KEY для видалення.", false);
+
+          const res = await fetch(`/api/webinars/${id}`, {
+            method: "DELETE",
+            headers: { "X-Admin-Key": key }
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (res.ok) {
+            setStatus(`Подію #${id} видалено.`);
+            loadWebinars();
+          } else {
+            setStatus("Помилка видалення: " + (data.detail || "перевір ADMIN_KEY."), false);
+          }
+        }
+
+        loadWebinars();
+      </script>
+    </body>
+    </html>
+    """
