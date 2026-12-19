@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>You're The Future (YTF) — Програма розвитку та нетворкінгу для молоді</title>
+  <link rel="icon" type="image/jpeg" href="./logo-ytf.jpg" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -11,16 +12,16 @@
         extend: {
           colors: {
             brand: {
-              50: '#eef2ff',
-              100: '#e0e7ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-              900: '#1e1b4b'
+              50: '#f5f0ff',
+              100: '#e9ddff',
+              500: '#7c2ae8',
+              600: '#5b159c',
+              700: '#460d7a',
+              900: '#240742'
             },
             accent: {
-              400: '#2dd4bf',
-              500: '#14b8a6'
+              400: '#ff8a1f',
+              500: '#ff6a00'
             }
           }
         }
@@ -28,15 +29,13 @@
     };
   </script>
 </head>
-<body class="bg-slate-50 text-slate-900 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-accent-500 selection:text-white">
 
   <!-- Навігація -->
-  <header class="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur">
+  <header class="sticky top-0 z-40 border-b border-brand-100 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
       <a href="#" class="flex items-center gap-2.5">
-        <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-brand-600 text-sm font-extrabold text-white shadow-sm">
-          YTF
-        </span>
+        <img src="./logo-ytf.jpg" alt="Логотип YTF" class="h-9 w-9 rounded-xl object-cover shadow-sm" />
         <div>
           <span class="block text-sm font-bold tracking-tight text-slate-900">You're The Future</span>
           <span class="block text-[11px] font-medium text-slate-500">Молодіжна платформа 13–19</span>
@@ -47,7 +46,7 @@
         <a href="#about-program" class="hover:text-brand-600 transition">Про програму</a>
         <a href="#events" class="hover:text-brand-600 transition">Події та вебінари</a>
         <a href="#team" class="hover:text-brand-600 transition">Команда</a>
-        <a href="#register-section" class="rounded-lg bg-brand-600 px-4 py-2 text-white hover:bg-brand-700 transition">
+        <a href="#register-section" class="rounded-lg bg-accent-500 px-4 py-2 text-white hover:bg-accent-400 transition">
           Долучитися
         </a>
       </nav>
@@ -55,7 +54,7 @@
   </header>
 
   <!-- Hero-секція -->
-  <section class="relative overflow-hidden bg-slate-950 text-white">
+  <section class="relative overflow-hidden bg-brand-900 text-white">
     <div class="mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 lg:grid-cols-12 lg:items-center lg:py-24">
       <div class="lg:col-span-7">
         <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3.5 py-1 text-xs font-medium text-accent-400">
@@ -66,11 +65,11 @@
         <h1 class="mt-5 text-4xl font-extrabold tracking-tight sm:text-5xl lg:text-6xl">
           Простір, де активна молодь прокачує навички та знаходить однодумців
         </h1>
-        <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+        <p class="mt-5 max-w-2xl text-base leading-relaxed text-brand-100 sm:text-lg">
           <strong class="text-white">You're The Future (YTF)</strong> — це освітня та спільнотна програма, створена, щоб допомагати підліткам і молоді 13–19 років отримувати практичні знання, випробовувати себе на воркшопах і будувати сильний нетворкінг.
         </p>
         <div class="mt-8 flex flex-wrap gap-3.5">
-          <a href="#events" class="rounded-xl bg-brand-600 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-500 transition">
+          <a href="#events" class="rounded-xl bg-accent-500 px-6 py-3 text-sm font-semibold text-white hover:bg-accent-400 transition">
             Переглянути розклад
           </a>
           <a href="#about-program" class="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white hover:bg-white/10 transition">
@@ -80,9 +79,9 @@
       </div>
 
       <div class="lg:col-span-5">
-        <div class="rounded-2xl border border-white/10 bg-slate-900/90 p-6 shadow-2xl">
+        <div class="rounded-2xl border border-white/15 bg-brand-700/80 p-6 shadow-2xl">
           <p class="text-xs font-semibold uppercase tracking-wider text-accent-400">Фокус програми YTF</p>
-          <ul class="mt-4 space-y-4 text-sm text-slate-200">
+          <ul class="mt-4 space-y-4 text-sm text-brand-50">
             <li class="flex gap-3">
               <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-accent-400"></span>
               <div>
@@ -90,7 +89,7 @@
               </div>
             </li>
             <li class="flex gap-3">
-              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-brand-500"></span>
+              <span class="mt-1 h-2 w-2 shrink-0 rounded-full bg-white"></span>
               <div>
                 <strong class="text-white">Живий нетворкінг 13–19:</strong> знайомства з мотивованими однолітками, менторами та спікерами.
               </div>
@@ -110,7 +109,7 @@
   <!-- Розділ: Про програму -->
   <section id="about-program" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
     <div class="max-w-3xl">
-      <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Про програму</span>
+      <span class="text-xs font-bold uppercase tracking-wider text-accent-500">Про програму</span>
       <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
         Навіщо існує You're The Future
       </h2>
@@ -121,7 +120,7 @@
 
     <div class="mt-10 grid gap-6 md:grid-cols-3">
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">01</div>
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-600">01</div>
         <h3 class="mt-4 text-lg font-bold text-slate-900">Вебінари</h3>
         <p class="mt-2 text-sm leading-relaxed text-slate-600">
           Онлайн-зустрічі з практиками, фахівцями та лідерами думок: розбираємо кар'єрні орієнтири, мислення, проєкти та сучасні інструменти.
@@ -129,7 +128,7 @@
       </div>
 
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">02</div>
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-600">02</div>
         <h3 class="mt-4 text-lg font-bold text-slate-900">Тренінги</h3>
         <p class="mt-2 text-sm leading-relaxed text-slate-600">
           Інтерактивні сесії для прокачки soft та hard skills: комунікація, робота в команді, самоорганізація, стресостійкість та публічні виступи.
@@ -137,7 +136,7 @@
       </div>
 
       <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-700">03</div>
+        <div class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-50 text-sm font-bold text-brand-600">03</div>
         <h3 class="mt-4 text-lg font-bold text-slate-900">Воркшопи та нетворкінг</h3>
         <p class="mt-2 text-sm leading-relaxed text-slate-600">
           Прикладні практикуми, де учасники 13–19 років створюють результат тут і зараз, знаходять команду та розширюють коло знайомств.
@@ -150,7 +149,7 @@
   <section id="events" class="border-y border-slate-200 bg-white py-16 lg:py-20">
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div>
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Розклад</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-accent-500">Розклад</span>
         <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
           Найближчі події YTF
         </h2>
@@ -169,15 +168,15 @@
   <section id="register-section" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-20">
     <div class="grid gap-10 rounded-3xl border border-slate-200 bg-white p-6 shadow-sm sm:p-10 lg:grid-cols-12">
       <div class="lg:col-span-5">
-        <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Реєстрація</span>
+        <span class="text-xs font-bold uppercase tracking-wider text-accent-500">Реєстрація</span>
         <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-slate-900 sm:text-3xl">
           Зареєструватися на подію
         </h2>
         <p class="mt-3 text-sm leading-relaxed text-slate-600">
           Заповни коротку форму — після підтвердження ти отримаєш посилання на ефір або зустріч. Якщо тобі від 13 до 19 років і хочеш розвиватися — ти за адресою.
         </p>
-        <div class="mt-6 rounded-2xl bg-slate-50 p-4 text-xs leading-relaxed text-slate-600 border border-slate-200/70">
-          <strong class="text-slate-800">Підказка:</strong> натисни «Обрати подію» на будь-якій картці вище, щоб автоматично підставити її у форму.
+        <div class="mt-6 rounded-2xl bg-brand-50/70 p-4 text-xs leading-relaxed text-slate-600 border border-brand-100">
+          <strong class="text-brand-900">Підказка:</strong> натисни «Обрати подію» на будь-якій картці вище, щоб автоматично підставити її у форму.
         </div>
       </div>
 
@@ -205,7 +204,7 @@
           <input id="telegram" type="text" placeholder="@username" class="mt-1.5 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:border-brand-600 focus:outline-none" />
         </div>
 
-        <button type="submit" class="w-full rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-700 transition sm:w-auto">
+        <button type="submit" class="w-full rounded-xl bg-accent-500 px-5 py-3 text-sm font-semibold text-white hover:bg-accent-400 transition sm:w-auto">
           Підтвердити реєстрацію
         </button>
 
@@ -219,7 +218,7 @@
     <div class="mx-auto max-w-6xl px-4 sm:px-6">
       <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <div class="max-w-3xl">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-600">Про команду</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-accent-500">Про команду</span>
           <h2 class="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
             Молодь, яка робить You're The Future для таких же
           </h2>
@@ -229,24 +228,23 @@
         </div>
 
         <div class="flex flex-wrap gap-2" id="team-filters">
-          <button type="button" data-filter="all" class="team-filter active rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition">
+          <button type="button" data-filter="all" class="team-filter active rounded-xl bg-brand-900 px-3.5 py-2 text-xs font-semibold text-white transition">
             Усі (6 напрямів)
           </button>
-          <button type="button" data-filter="coord" class="team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-500 transition">
+          <button type="button" data-filter="coord" class="team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 transition">
             Координація
           </button>
-          <button type="button" data-filter="creative" class="team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-500 transition">
+          <button type="button" data-filter="creative" class="team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 transition">
             Візуал і тексти
           </button>
-          <button type="button" data-filter="tech" class="team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-500 transition">
+          <button type="button" data-filter="tech" class="team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 transition">
             Код і голос
           </button>
         </div>
       </div>
 
       <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" id="team-grid">
-        <!-- 2 координатори -->
-        <article data-group="coord" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-500/40 hover:bg-white">
+        <article data-group="coord" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-600/40 hover:bg-white">
           <div class="flex items-center justify-between">
             <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-sm font-extrabold text-white">
               2×К
@@ -254,82 +252,77 @@
             <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">2 людини</span>
           </div>
           <h3 class="mt-4 text-lg font-bold text-slate-900">Координатори</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Таймінг, спікери та антихаос</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent-500">Таймінг, спікери та антихаос</p>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Двоє людей, які перетворюють «а давайте зробимо ефір» на чіткий план: дедлайни, брифи, модерація і спокійний старт без паніки за 5 хвилин до зустрічі.
           </p>
         </article>
 
-        <!-- 2 дизайнери -->
-        <article data-group="creative" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-500/40 hover:bg-white">
+        <article data-group="creative" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-600/40 hover:bg-white">
           <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-900 text-sm font-extrabold text-white">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-900 text-sm font-extrabold text-accent-400">
               2×Д
             </span>
-            <span class="rounded-full bg-slate-200/80 px-3 py-1 text-[11px] font-semibold text-slate-700">2 людини</span>
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">2 людини</span>
           </div>
           <h3 class="mt-4 text-lg font-bold text-slate-900">Дизайнери</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Айдентика, картки та вайб</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent-500">Айдентика, картки та вайб</p>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Дует, який відповідає за впізнаваність YTF: від обкладинок вебінарів і сітки в соцмережах до акуратних інтерфейсів без візуального шуму.
           </p>
         </article>
 
-        <!-- Програміст -->
-        <article data-group="tech" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-500/40 hover:bg-white">
+        <article data-group="tech" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-600/40 hover:bg-white">
           <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500 text-sm font-extrabold text-slate-950">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500 text-sm font-extrabold text-white">
               DEV
             </span>
-            <span class="rounded-full bg-teal-50 px-3 py-1 text-[11px] font-semibold text-teal-700">1 людина</span>
+            <span class="rounded-full bg-orange-50 px-3 py-1 text-[11px] font-semibold text-accent-500">1 людина</span>
           </div>
           <h3 class="mt-4 text-lg font-bold text-slate-900">Програміст</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">API, форми та магія під капотом</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent-500">API, форми та магія під капотом</p>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Слідкує, щоб реєстрації не губилися, адмінка працювала, а кнопки натискалися швидше, ніж зникають місця на воркшоп.
           </p>
         </article>
 
-        <!-- Комунікаційник -->
-        <article data-group="tech" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-500/40 hover:bg-white">
+        <article data-group="tech" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-600/40 hover:bg-white">
           <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-indigo-950 text-sm font-extrabold text-white">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-700 text-sm font-extrabold text-white">
               COM
             </span>
-            <span class="rounded-full bg-indigo-50 px-3 py-1 text-[11px] font-semibold text-indigo-700">1 людина</span>
+            <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">1 людина</span>
           </div>
           <h3 class="mt-4 text-lg font-bold text-slate-900">Комунікаційник</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Партнерства, ліцеї та зв'язки</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent-500">Партнерства, ліцеї та зв'язки</p>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Місток між YTF, спікерами, молодіжними радами та партнерами — щоб про програму дізнавалися не випадково, а вчасно.
           </p>
         </article>
 
-        <!-- SMM -->
-        <article data-group="tech" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-500/40 hover:bg-white">
+        <article data-group="tech" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-600/40 hover:bg-white">
           <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-700 text-sm font-extrabold text-white">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-500 text-sm font-extrabold text-white">
               SMM
             </span>
             <span class="rounded-full bg-brand-50 px-3 py-1 text-[11px] font-semibold text-brand-700">1 людина</span>
           </div>
           <h3 class="mt-4 text-lg font-bold text-slate-900">SMM-спеціаліст</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Стрічка, релізи та ком'юніті</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent-500">Стрічка, релізи та ком'юніті</p>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Тримає пульс у соцмережах: анонси, нагадування перед ефірами, розбори після подій і живий діалог у коментарях.
           </p>
         </article>
 
-        <!-- Копірайтер -->
-        <article data-group="creative" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-500/40 hover:bg-white">
+        <article data-group="creative" class="rounded-2xl border border-slate-200 bg-slate-50/70 p-6 transition hover:border-brand-600/40 hover:bg-white">
           <div class="flex items-center justify-between">
-            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slate-800 text-sm font-extrabold text-accent-400">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-900 text-sm font-extrabold text-white">
               TXT
             </span>
-            <span class="rounded-full bg-slate-200/80 px-3 py-1 text-[11px] font-semibold text-slate-700">1 людина</span>
+            <span class="rounded-full bg-orange-50 px-3 py-1 text-[11px] font-semibold text-accent-500">1 людина</span>
           </div>
           <h3 class="mt-4 text-lg font-bold text-slate-900">Копірайтер</h3>
-          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-brand-600">Заголовки, сценарії та сенси</p>
+          <p class="mt-1 text-xs font-semibold uppercase tracking-wide text-accent-500">Заголовки, сценарії та сенси</p>
           <p class="mt-3 text-sm leading-relaxed text-slate-600">
             Перекладає складні теми на людську мову 13–19 років: пише пости, підводки до вебінарів і тексти, які хочеться дочитати до кінця.
           </p>
@@ -339,13 +332,13 @@
   </section>
 
   <!-- Підвал -->
-  <footer class="border-t border-slate-200 bg-slate-950 py-10 text-sm text-slate-400">
+  <footer class="border-t border-brand-700 bg-brand-900 py-10 text-sm text-brand-100">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 sm:flex-row sm:px-6">
       <div class="flex items-center gap-2 text-white font-semibold">
-        <span class="rounded bg-brand-600 px-2 py-0.5 text-xs font-extrabold">YTF</span>
+        <img src="./logo-ytf.jpg" alt="Логотип YTF" class="h-6 w-6 rounded-md object-cover" />
         <span>You're The Future</span>
       </div>
-      <p class="text-center text-xs text-slate-400">
+      <p class="text-center text-xs text-brand-100/80">
         Вебінари • Тренінги • Воркшопи • Нетворкінг для молоді 13–19 років
       </p>
     </div>
@@ -361,7 +354,7 @@
 
     function showEmptyEvents() {
       listEl.innerHTML = `
-        <div class="col-span-full rounded-2xl border border-dashed border-slate-300 bg-slate-50 p-8 text-center text-sm text-slate-600">
+        <div class="col-span-full rounded-2xl border border-dashed border-brand-100 bg-brand-50/50 p-8 text-center text-sm text-slate-600">
           Найближчі події поки не заплановано, слідкуй за новинами у соц. мережах.
         </div>
       `;
@@ -380,10 +373,10 @@
       }
 
       listEl.innerHTML = webinars.map((w) => `
-        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition hover:border-brand-500/50 hover:bg-white hover:shadow-md">
+        <article class="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/60 p-6 transition hover:border-brand-600/50 hover:bg-white hover:shadow-md">
           <div>
             <div class="flex items-center justify-between gap-2">
-              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-700">
+              <span class="rounded-full bg-brand-50 px-3 py-1 text-xs font-semibold text-brand-600">
                 ${escapeHtml(w.topic)}
               </span>
               <span class="text-xs font-medium text-slate-500">${escapeHtml(w.start_at)}</span>
@@ -394,7 +387,7 @@
           <button
             type="button"
             onclick="selectWebinar(${w.id})"
-            class="mt-6 w-full rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 transition"
+            class="mt-6 w-full rounded-xl bg-brand-900 px-4 py-2.5 text-sm font-semibold text-white hover:bg-accent-500 transition"
           >
             Обрати подію
           </button>
@@ -470,9 +463,9 @@
         const filter = btn.dataset.filter;
 
         filterButtons.forEach((b) => {
-          b.className = "team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-500 transition";
+          b.className = "team-filter rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 hover:border-brand-600 transition";
         });
-        btn.className = "team-filter active rounded-xl bg-slate-900 px-3.5 py-2 text-xs font-semibold text-white transition";
+        btn.className = "team-filter active rounded-xl bg-brand-900 px-3.5 py-2 text-xs font-semibold text-white transition";
 
         teamCards.forEach((card) => {
           const match = filter === "all" || card.dataset.group === filter;
