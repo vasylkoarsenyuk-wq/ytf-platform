@@ -55,8 +55,6 @@ def seed_initial_data():
         db.close()
 
 
-seed_initial_data()
-
 app = FastAPI(title="Youth Webinar MVP")
 
 app.add_middleware(
